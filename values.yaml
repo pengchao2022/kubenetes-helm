@@ -1,0 +1,31 @@
+# 控制是否创建Namespace
+createNamespace: true
+
+# Namespace 名称
+namespace: helloworld
+
+
+replicaCount: 4
+
+image:
+  repository: crccheck/hello-world
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: NodePort    # 本地开发使用 NodePort 
+  port: 80       # service 的端口
+  targetPort: 8000
+
+ingress:
+  enabled: false
+
+resources: 
+  limits:
+    cpu: 100m
+    memory: 128Mi
+  requests:
+    cpu: 50m
+    memory: 64Mi
+
+
